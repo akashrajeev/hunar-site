@@ -280,6 +280,7 @@ footer{padding:56px 0 40px; border-top:1px solid var(--line); margin-top:76px}
 .off{display:none !important}
 .screen{background:#0E1A24; color:#E8F1F7}
 .screen{height:660px}
+@media(max-width:600px){ .screen{height:520px} }
 .sbar{display:flex; align-items:center; justify-content:space-between; padding:13px 15px 11px; border-bottom:1px solid rgba(255,255,255,.07)}
 .sbar .who{display:flex; align-items:center; gap:8px}
 .sbar .ico{width:21px;height:21px;border-radius:6px;background:#F5823C;color:#0E1A24;display:grid;place-items:center;font-size:11px;font-weight:700;font-family:'Bricolage',sans-serif}
@@ -698,7 +699,7 @@ footer{padding:56px 0 40px; border-top:1px solid var(--line); margin-top:76px}
   function start() {
     clearTimers(); reset(); running = true;
 
-    at(260, function () { show(m1); });
+    show(m1);
     at(900, function () { show(learn); });
     var s = 0;
     for (var i = 1; i <= 11; i++) {
@@ -713,11 +714,11 @@ footer{padding:56px 0 40px; border-top:1px solid var(--line); margin-top:76px}
     at(4700, function () { appr.style.transform = 'scale(.985)'; });
     at(4900, function () { appr.style.transform = ''; appr.classList.add('done'); appr.textContent = 'Saved · format v1'; });
     at(5300, function () { show(cap1); });
-    at(6100, function () {
+    at(6250, function () {
       [m1, rev].forEach(function (el) { el.classList.add('fading'); });
       at(360, function () { [m1, rev].forEach(function (el) { el.classList.remove('on'); el.classList.add('off', 'fading'); }); thread.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' }); });
     });
-    at(6000, function () {
+    at(6350, function () {
       engine.textContent = 'Phone-local · model unloaded'; engine.classList.add('fast');
       phase.textContent = 'second message · no model'; phase.classList.add('fast');
     });
